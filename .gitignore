@@ -1,0 +1,13 @@
+.env
+.venv/
+venv/
+__pycache__/
+*.pyc
+node_modules/
+build/
+dist/
+data/
+support_tickets/output.csv
+ai-app-genarator/
+official-repo/
+code-zip

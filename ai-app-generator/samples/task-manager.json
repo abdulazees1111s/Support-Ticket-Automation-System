@@ -1,0 +1,33 @@
+{
+  "appName": "Task Manager",
+  "resource": "tasks",
+  "locale": "en",
+  "features": {
+    "csvImport": true,
+    "i18n": true,
+    "notifications": true
+  },
+  "notifications": {
+    "onCreate": true,
+    "onUpdate": true,
+    "onDelete": true,
+    "onImport": true
+  },
+  "locales": {
+    "en": {
+      "title": "Title",
+      "status": "Status",
+      "due_date": "Due date"
+    },
+    "es": {
+      "title": "Titulo",
+      "status": "Estado",
+      "due_date": "Fecha limite"
+    }
+  },
+  "fields": [
+    { "name": "title", "type": "text", "required": true, "validations": { "min": 3 } },
+    { "name": "status", "type": "dropdown", "required": true, "options": ["todo", "doing", "done"] },
+    { "name": "due date", "type": "date" }
+  ]
+}

@@ -1,0 +1,24 @@
+{
+  "name": "ai-app-generator",
+  "private": true,
+  "version": "1.0.0",
+  "description": "Config-driven platform that turns JSON app definitions into full-stack web applications.",
+  "workspaces": [
+    "backend",
+    "frontend",
+    "shared"
+  ],
+  "scripts": {
+    "dev": "npm run build --workspace shared && npm run dev --workspace backend",
+    "dev:backend": "npm run build --workspace shared && npm run dev --workspace backend",
+    "dev:frontend": "npm run build --workspace shared && npm run dev --workspace frontend",
+    "build": "npm run build --workspace shared && npm run build --workspace backend && npm run build --workspace frontend",
+    "lint": "npm run lint --workspace frontend",
+    "typecheck": "npm run typecheck --workspace shared && npm run build --workspace shared && npm run typecheck --workspace backend && npm run typecheck --workspace frontend",
+    "db:push": "npm run db:push --workspace backend",
+    "db:studio": "npm run db:studio --workspace backend"
+  },
+  "engines": {
+    "node": ">=20"
+  }
+}

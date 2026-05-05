@@ -1,0 +1,62 @@
+generator client {
+  provider = "prisma-client-js"
+}
+
+datasource db {
+  provider = "postgresql"
+  url      = env("DATABASE_URL")
+}
+
+model User {
+  id           String         @id @default(cuid())
+  email        String         @unique
+  passwordHash String
+  createdAt    DateTime       @default(now())
+  apps         App[]
+  records      DynamicRecord[]
+  notifications Notification[]
+}
+
+model App {
+  id        String          @id @default(cuid())
+  ownerId   String
+  name      String
+  resource  String
+  config    Json
+  warnings  Json
+  createdAt DateTime        @default(now())
+  updatedAt DateTime        @updatedAt
+  owner     User            @relation(fields: [ownerId], references: [id], onDelete: Cascade)
+  records   DynamicRecord[]
+
+  @@unique([ownerId, resource])
+  @@index([ownerId])
+}
+
+model DynamicRecord {
+  id        String   @id @default(cuid())
+  appId     String
+  ownerId   String
+  data      Json
+  createdAt DateTime @default(now())
+  updatedAt DateTime @updatedAt
+  app       App      @relation(fields: [appId], references: [id], onDelete: Cascade)
+  owner     User     @relation(fields: [ownerId], references: [id], onDelete: Cascade)
+
+  @@index([appId, ownerId])
+}
+
+model Notification {
+  id        String   @id @default(cuid())
+  ownerId   String
+  appId     String?
+  type      String
+  title     String
+  message   String
+  read      Boolean  @default(false)
+  payload   Json?
+  createdAt DateTime @default(now())
+  owner     User     @relation(fields: [ownerId], references: [id], onDelete: Cascade)
+
+  @@index([ownerId, read])
+}

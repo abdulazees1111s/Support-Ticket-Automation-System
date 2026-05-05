@@ -1,0 +1,9 @@
+{
+  "unexpected": "ignored safely",
+  "fields": [
+    { "type": "made_up_widget", "required": true },
+    { "name": "Priority", "type": "dropdown" },
+    null,
+    { "name": "notes", "type": "textarea", "extraKey": "ignored safely" }
+  ]
+}
